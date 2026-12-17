@@ -1,7 +1,7 @@
 /* MathFacile Collège — service worker (cache hors-ligne) */
-var CACHE = 'mathfacile-v11';
+var CACHE = 'mathfacile-v12';
 var FILES = [
-  './', './index.html', 'styles.css?v=1', 'app.js?v=11',
+  './', './index.html', 'styles.css?v=1', 'app.js?v=12',
   'license.js?v=2', 'math-engine.js?v=3', 'solver.js?v=2',
   'manifest.json', 'img/icon.svg'
 ];

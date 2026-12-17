@@ -206,9 +206,9 @@
 
   /* ---------- Scanner ---------- */
   function vueScanner() {
-    view.innerHTML = '<h2>Scanner un exercice</h2>' +
+    view.innerHTML = '<h2>Mode Épreuve Pro</h2>' +
       '<div class="exo-card">' +
-      '<p class="muted">Photographie l\'exercice ou l\'épreuve entière. Le moteur local répond instantanément, puis les <b>agents IA</b> lisent et corrigent tout, exercice par exercice, avec vérification.</p>' +
+      '<p class="muted">Photographie une <b>épreuve d\'examen complète</b> — toutes matières (maths, physique, français, anglais, philosophie…), une page à la fois. Chaque page corrigée s\'ajoute au même document ; bouton « 🗑 Nouvelle épreuve » pour recommencer. Le moteur local répond instantanément, puis les <b>agents IA</b> corrigent tout, question par question, avec vérification.</p>' +
       '<div class="exo-actions">' +
       '<label class="btn btn-primary scan-btn">📷 Prendre une photo<input id="photo" type="file" accept="image/*" capture="environment" hidden onchange="handlePhoto(this)"></label>' +
       '<label class="btn btn-ghost scan-btn">Galerie<input id="photo2" type="file" accept="image/*" hidden onchange="handlePhoto(this)"></label>' +
@@ -255,7 +255,7 @@
     st.textContent = 'Clé enregistrée ✓ — les agents IA sont prêts.';
   };
 
-  var AI_PROMPT = 'Tu es un professeur de mathématiques (collège et lycée, programme du Bénin, toutes filières y compris techniques). Voici la photo d\'une épreuve ou d\'un exercice. Pour CHAQUE exercice visible, résous-le complètement et réponds UNIQUEMENT avec un JSON valide, sans aucun texte autour, au format exact :\n{"exercices":[{"enonce":"énoncé reformulé en une ligne","etapes":["étape 1","étape 2","..."],"reponse":"réponse finale concise avec unité","verification":"calcul de contrôle qui prouve que la réponse est juste"}]}\nSi une partie de la photo est illisible, mets "enonce":"(illisible)" et passe au suivant. Français simple.';
+  var AI_PROMPT = 'Tu es un correcteur d\'examens professionnel (Bénin et Afrique francophone : BEPC, BAC, CEP, concours, écoles techniques — toutes matières : mathématiques, physique-chimie, SVT, français, anglais, histoire-géographie, philosophie, informatique, comptabilité, mécanique, électricité...). Voici la photo d\'une page d\'épreuve d\'examen ou d\'exercices. Résous TOUT, de A à Z, question par question. Réponds UNIQUEMENT avec un JSON valide, sans aucun texte autour, au format exact :\n{"matiere":"matière détectée","niveau":"niveau détecté","exercices":[{"titre":"Exercice 1","questions":[{"enonce":"question complète reformulée","etapes":["étape 1","étape 2"],"reponse":"réponse finale avec unité","verification":"calcul ou argument de contrôle"}]}]}\nPour les questions de rédaction (français, anglais, philosophie, dissertation...), donne un corrigé modèle complet et bien rédigé dans "reponse" et mets les points clés dans "etapes". Si une partie de la photo est illisible, mets "enonce":"(illisible)" et continue. Français simple, rigoureux, niveau de l\'épreuve.';
 
   function aiStatus(txt) {
     var box = document.getElementById('ai-status');
@@ -269,20 +269,57 @@
     try { return JSON.parse(t.slice(i, j + 1)); } catch (e) { return null; }
   }
 
-  function renderAiExercises(exos, box) {
-    var html = '<h3 class="scan-section">Correction par les agents IA</h3>';
-    exos.forEach(function (ex, idx) {
-      var local = SOLVER.solve(ex.enonce || '');
-      var verified = '';
-      if (local.length && ex.reponse) {
-        var a1 = numIn(local[0].answer), a2 = numIn(ex.reponse);
-        verified = (!isNaN(a1) && !isNaN(a2)) ? (Math.abs(a1 - a2) < 0.01 ? '<span class="badge ok">✓ vérifié par le moteur local</span>' : '<span class="badge ko">⚠ moteur local : ' + esc(local[0].answer) + ' — à vérifier</span>') : '';
-      }
-      html += '<div class="step ai-card"><b>Exercice ' + (idx + 1) + ' — ' + esc(ex.enonce || '') + '</b>'
-        + (ex.etapes || []).map(function (s, i2) { return '<div><b>' + (i2 + 1) + '.</b> ' + esc(s) + '</div>'; }).join('')
-        + '<div class="scan-answer">Réponse : ' + esc(ex.reponse || '') + ' ' + verified + '</div>'
-        + (ex.verification ? '<div class="ai-verify">✔ ' + esc(ex.verification) + '</div>' : '')
-        + '</div>';
+  var mfExam = { pages: [], matiere: null, niveau: null };
+
+  window.newExam = function () {
+    mfExam.pages = [];
+    mfExam.matiere = null;
+    mfExam.niveau = null;
+    ['ai-results', 'scan-results', 'ai-status'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = '';
+    });
+    var st = document.getElementById('scan-status');
+    if (st) st.textContent = 'Nouvelle épreuve — prends la 1ʳᵉ page en photo.';
+    window._mfPhoto = null;
+  };
+
+  function renderAiExercises(data, box) {
+    var j = data && data.exercices ? data : { exercices: data };
+    if (j.matiere) mfExam.matiere = j.matiere;
+    if (j.niveau) mfExam.niveau = j.niveau;
+    mfExam.pages.push({ exercices: j.exercices || [] });
+    renderExamDocument(box);
+  }
+
+  function renderExamDocument(box) {
+    var name = (window.LICENSE && LICENSE.current() && LICENSE.current().name) || 'élève';
+    var html = '<div class="exam-head"><div><b>📄 Épreuve corrigée</b> — ' + esc(mfExam.matiere || 'matière détectée')
+      + (mfExam.niveau ? ' · ' + esc(mfExam.niveau) : '') + ' · ' + mfExam.pages.length + ' page(s)</div>'
+      + '<button class="btn btn-ghost" onclick="newExam()">🗑 Nouvelle épreuve</button></div>';
+    mfExam.pages.forEach(function (page, pi) {
+      html += '<div class="exam-page"><div class="exam-page-title">Page ' + (pi + 1) + '</div>';
+      (page.exercices || []).forEach(function (ex, ei) {
+        html += '<div class="step ai-card"><b>' + esc(ex.titre || ('Exercice ' + (ei + 1))) + '</b>';
+        var qs = (ex.questions && ex.questions.length) ? ex.questions
+          : [{ enonce: ex.enonce, etapes: ex.etapes, reponse: ex.reponse, verification: ex.verification }];
+        qs.forEach(function (q, qi) {
+          var local = SOLVER.solve(q.enonce || '');
+          var verified = '';
+          if (local.length && q.reponse) {
+            var a1 = numIn(local[0].answer), a2 = numIn(q.reponse);
+            verified = (!isNaN(a1) && !isNaN(a2)) ? (Math.abs(a1 - a2) < 0.01 ? '<span class="badge ok">✓ vérifié par le moteur local</span>' : '<span class="badge ko">⚠ moteur local : ' + esc(local[0].answer) + ' — à vérifier</span>') : '';
+          }
+          var sub = ex.questions && ex.questions.length;
+          if (sub) html += '<div class="exam-q"><b>Question ' + (qi + 1) + '. ' + esc(q.enonce || '') + '</b>';
+          (q.etapes || []).forEach(function (s, i2) { html += '<div><b>' + (i2 + 1) + '.</b> ' + esc(s) + '</div>'; });
+          html += '<div class="scan-answer">Réponse : ' + esc(q.reponse || '') + ' ' + verified + '</div>';
+          if (q.verification) html += '<div class="ai-verify">✔ ' + esc(q.verification) + '</div>';
+          if (sub) html += '</div>';
+        });
+        html += '<div class="watermark">🔒 Correction personnelle de ' + esc(name) + ' — MathFacile Pro</div></div>';
+      });
+      html += '</div>';
     });
     box.innerHTML = html;
   }
@@ -335,7 +372,7 @@
           var txt = parts ? parts.map(function (p) { return p.text || ''; }).join('') : '';
           var j = parseJsonLoose(txt);
           if (!j || !j.exercices) throw new Error('réponse IA inexploitable — réessaie (quota gratuit peut-être atteint).');
-          return j.exercices;
+          return j;
         });
       }
       return attempt();
@@ -377,7 +414,7 @@
         var txt = out && out.content ? out.content.map(function (p) { return p.text || ''; }).join('') : '';
         var j = parseJsonLoose(txt);
         if (!j || !j.exercices) throw new Error('réponse IA inexploitable — réessaie.');
-        return j.exercices;
+        return j;
       });
     }
     return attempt();
@@ -396,7 +433,7 @@
       var txt = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content;
       var j = parseJsonLoose(txt);
       if (!j || !j.exercices) throw new Error('réponse IA inexploitable — réessaie.');
-      return j.exercices;
+      return j;
     });
   }
 
@@ -408,7 +445,6 @@
     var results = document.getElementById('scan-results');
     var aiBox = document.getElementById('ai-results');
     document.getElementById('ai-status').innerHTML = '';
-    aiBox.innerHTML = '';
     window._mfPhoto = file;
     preview.src = URL.createObjectURL(file);
     preview.hidden = false;
@@ -441,13 +477,12 @@
           var call = provider === 'mistral' ? callMistralJson(dataUrl, lsGet('mf_ai_key'))
             : provider === 'claude' ? callClaudeJson(dataUrl, lsGet('mf_ai_key'))
             : callGeminiJson(dataUrl, lsGet('mf_ai_key'));
-          Promise.resolve(call).then(function (exos) {
+          Promise.resolve(call).then(function (data) {
             aiStatus('Agent 3/3 — vérification des réponses…');
-            renderAiExercises(exos, aiBox);
-            document.getElementById('ai-status').innerHTML = '<div class="agent-line ok">✓ Correction terminée — ' + exos.length + ' exercice(s)</div>';
+            renderAiExercises(data, aiBox);
+            document.getElementById('ai-status').innerHTML = '<div class="agent-line ok">✓ Page corrigée et ajoutée à l\'épreuve — ' + mfExam.pages.length + ' page(s) au total</div>';
           }).catch(function (e) {
-            document.getElementById('ai-status').innerHTML = '';
-            aiBox.innerHTML = '<p class="muted">Erreur IA : ' + esc(e.message) + '</p>';
+            document.getElementById('ai-status').innerHTML = '<div class="agent-line ko">Erreur IA : ' + esc(e.message) + ' — réessaie, les pages déjà corrigées sont conservées.</div>';
           });
         };
         reader.readAsDataURL(file);
