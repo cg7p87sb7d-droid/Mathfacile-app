@@ -1,0 +1,12 @@
+{
+  "name": "MathFacile Collège",
+  "short_name": "MathFacile",
+  "description": "Exercices de maths corrigés étape par étape — 6e à 3e.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f9fe",
+  "theme_color": "#30448d",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

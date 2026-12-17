@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathFacile Collège</title>
+<meta name="description" content="Exercices de maths corrigés étape par étape — 6e à 3e. Comprends la démarche tout seul.">
+<meta name="theme-color" content="#30448d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon.svg">
+<link rel="apple-touch-icon" href="img/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+  <!-- ÉCRAN D'ACTIVATION (licence) -->
+  <div id="activation" hidden>
+    <div class="act-box">
+      <div class="act-logo">M</div>
+      <h1>MathFacile Collège</h1>
+      <p class="act-sub">Activation de votre copie</p>
+      <input id="act-name" placeholder="Nom et prénom de l'élève" autocomplete="off">
+      <input id="act-key" placeholder="Clé d'activation (MATH-XXXX-XXXX)" autocomplete="off">
+      <button class="btn btn-primary" onclick="doActivate()">Activer</button>
+      <p id="act-error" class="act-error"></p>
+      <p class="act-help">La clé vous a été remise avec votre installation.<br>Une clé fonctionne uniquement avec le nom inscrit dessus.</p>
+    </div>
+  </div>
+
+  <!-- APPLICATION -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span> MathFacile <small id="whoami"></small></div>
+      <nav class="tabs">
+        <a href="#/" data-tab="home">Exercices</a>
+        <a href="#/scanner" data-tab="scanner">Scanner</a>
+        <a href="#/progression" data-tab="progress">Progression</a>
+        <a href="#/installer" data-tab="install">Installer</a>
+      </nav>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <script src="license.js?v=2"></script>
+  <script src="math-engine.js?v=3"></script>
+  <script src="solver.js?v=2"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

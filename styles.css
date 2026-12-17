@@ -1,0 +1,166 @@
+/* MathFacile Collège — styles.css */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue-dark: #30448d;
+  --blue: #5a72c7;
+  --sky: #23aaed;
+  --bg: #f7f9fe;
+  --ink: #1e2a4a;
+  --muted: #6b7aa0;
+  --ok: #1a9e5c;
+  --ko: #d64545;
+  --radius: 20px;
+}
+
+body {
+  font-family: 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ---- Activation ---- */
+#activation {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--sky) 100%);
+}
+.act-box {
+  background: #fff; border-radius: var(--radius);
+  padding: 40px 32px; max-width: 420px; width: 100%;
+  text-align: center; box-shadow: 0 20px 60px rgba(20, 35, 90, .35);
+}
+.act-logo {
+  width: 64px; height: 64px; margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--sky));
+  color: #fff; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 700;
+}
+.act-box h1 { font-size: 22px; margin-bottom: 4px; }
+.act-sub { color: var(--muted); margin-bottom: 24px; }
+.act-box input {
+  width: 100%; padding: 13px 16px; margin-bottom: 12px;
+  border: 2px solid #e3e8f4; border-radius: 12px;
+  font-size: 15px; font-family: inherit;
+}
+.act-box input:focus { outline: none; border-color: var(--sky); }
+.act-error { color: var(--ko); font-size: 14px; min-height: 20px; margin-top: 4px; }
+.act-help { color: var(--muted); font-size: 13px; margin-top: 16px; line-height: 1.6; }
+
+/* ---- Topbar ---- */
+.topbar {
+  background: #fff; border-bottom: 1px solid #e8edf8;
+  padding: 14px 20px; position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.brand { font-weight: 700; color: var(--blue-dark); font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.brand-mark {
+  width: 32px; height: 32px; background: linear-gradient(135deg, var(--blue-dark), var(--sky));
+  color: #fff; border-radius: 9px; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 18px;
+}
+.brand small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.tabs { display: flex; gap: 6px; }
+.tabs a {
+  text-decoration: none; color: var(--muted); font-size: 14px;
+  padding: 8px 16px; border-radius: 999px; font-weight: 500;
+}
+.tabs a.active { background: var(--blue-dark); color: #fff; }
+
+/* ---- Contenu ---- */
+main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+h2 { color: var(--blue-dark); font-size: 22px; margin-bottom: 20px; }
+h3 { color: var(--ink); font-size: 16px; margin-bottom: 10px; }
+
+.back { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 14px; font-size: 14px; }
+
+.classe { background: #fff; border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 20px rgba(30, 42, 74, .06); }
+.classe-head { font-weight: 700; color: var(--blue-dark); margin-bottom: 12px; font-size: 17px; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.chapter {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--bg); border: 1px solid #e8edf8; border-radius: 14px;
+  padding: 13px 15px; text-decoration: none; color: var(--ink);
+  font-size: 14px; font-weight: 500; transition: border-color .15s, transform .15s;
+}
+.chapter:hover { border-color: var(--sky); transform: translateY(-1px); }
+.badge { background: #e3f6ec; color: var(--ok); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+
+/* ---- Exercice ---- */
+.exo-card { background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 20px rgba(30, 42, 74, .06); }
+.exo-q { font-size: 17px; line-height: 1.7; margin-bottom: 20px; }
+.exo-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.exo-actions input {
+  flex: 1; min-width: 160px; padding: 12px 15px;
+  border: 2px solid #e3e8f4; border-radius: 12px; font-size: 15px; font-family: inherit;
+}
+.exo-actions input:focus { outline: none; border-color: var(--sky); }
+
+.btn {
+  border: none; cursor: pointer; font-family: inherit;
+  padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: linear-gradient(135deg, var(--blue-dark), var(--sky)); color: #fff; box-shadow: 0 6px 18px rgba(48, 68, 141, .3); }
+.btn-ghost { background: var(--bg); color: var(--blue-dark); border: 1px solid #e3e8f4; }
+
+.verdict { font-weight: 600; margin: 6px 0 10px; }
+.verdict.ok { color: var(--ok); }
+.verdict.ko { color: var(--ko); }
+
+#steps h3 { margin: 18px 0 10px; }
+.step {
+  background: var(--bg); border-left: 4px solid var(--sky);
+  border-radius: 10px; padding: 13px 16px; margin-bottom: 10px;
+  line-height: 1.6; font-size: 15px; animation: slide .25s ease;
+}
+.step b { display: block; color: var(--blue-dark); margin-bottom: 4px; font-size: 13px; }
+.step.final { border-left-color: var(--ok); background: #eefaf3; }
+@keyframes slide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---- Scanner ---- */
+.scan-btn { display: inline-flex; align-items: center; cursor: pointer; }
+.scan-btn input { display: none; }
+#scan-preview { max-width: 100%; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(30,42,74,.12); }
+.scan-answer { margin-top: 8px; font-weight: 700; color: var(--ok); }
+.scan-section { color: var(--blue-dark); margin: 18px 0 10px; font-size: 17px; border-bottom: 2px solid var(--sky); padding-bottom: 4px; }
+.ai-btn { width: 100%; margin-top: 16px; }
+.ai-card { border-left-color: var(--blue); }
+.ai-verify { margin-top: 6px; font-size: 13px; color: var(--muted); font-style: italic; }
+.badge.ko { background: #fdeaea; color: var(--ko); }
+.agents { margin-top: 14px; }
+.agent-line { background: #eef4ff; color: var(--blue-dark); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600; animation: slide .25s ease; }
+.agent-line.ok { background: #e3f6ec; color: var(--ok); }
+.stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat { background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 4px 20px rgba(30,42,74,.06); display: flex; flex-direction: column; min-width: 120px; }
+.stat b { font-size: 22px; color: var(--blue-dark); }
+.stat span { font-size: 12px; color: var(--muted); }
+.stat.resume { text-decoration: none; border: 2px solid var(--sky); }
+.pbar { background: #e8edf8; border-radius: 999px; height: 10px; overflow: hidden; }
+.pfill { height: 100%; background: linear-gradient(90deg, var(--blue-dark), var(--sky)); border-radius: 999px; }
+.ok-card { border-left: 5px solid var(--ok); }
+.ko-card { border-left: 5px solid var(--ko); }
+.ai-setup { margin-top: 18px; background: var(--bg); border: 1px solid #e3e8f4; border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+.ai-setup summary { cursor: pointer; font-weight: 600; color: var(--blue-dark); }
+.ai-setup input, .ai-setup select { width: 100%; padding: 11px 14px; margin: 12px 0 10px; border: 2px solid #e3e8f4; border-radius: 12px; font-size: 14px; font-family: inherit; background: #fff; }
+.ai-setup input:focus, .ai-setup select:focus { outline: none; border-color: var(--sky); }
+.ai-setup a { color: var(--sky); }
+.fig-img { max-width: 100%; border-radius: 14px; border: 1px solid #e3e8f4; margin-top: 8px; }
+
+/* ---- Progression / install ---- */
+.ptable { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 20px rgba(30, 42, 74, .06); }
+.ptable th, .ptable td { padding: 12px 16px; text-align: left; font-size: 14px; border-bottom: 1px solid #eef1f9; }
+.ptable th { background: var(--blue-dark); color: #fff; font-weight: 600; }
+
+.inst-card { background: #fff; border-radius: var(--radius); padding: 20px; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(30, 42, 74, .06); }
+.muted { color: var(--muted); font-size: 14px; margin: 16px 0; }
+
+@media (max-width: 560px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .chapter { font-size: 13px; padding: 11px 12px; }
+}
